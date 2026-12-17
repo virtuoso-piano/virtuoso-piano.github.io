@@ -163,8 +163,9 @@ body:has(#sim-player.in-page){overflow:hidden}
 .ablation table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(15px,1.07vw,18px)}
 .ablation th,.ablation td{font-weight:400;text-align:center;line-height:1.25;padding:.46em 0}
 .ablation th[rowspan]:first-child,.ablation th[scope=row]{text-align:left;width:40%}
+.ablation th[rowspan]:nth-child(2){width:24%;text-wrap:balance}
 .ablation thead th{vertical-align:bottom;color:var(--sub)}
-.ablation thead [scope=colgroup]{border-bottom:1px solid var(--line)}
+.ablation thead [scope=colgroup]{text-align:center;vertical-align:middle;text-wrap:balance;border-bottom:1px solid var(--line)}
 .ablation tbody tr{border-top:1px solid var(--rule)}
 .ablation tbody th{font:400 1.22em/1.15 var(--serif);letter-spacing:-.02em}
 .ablation td{font-family:var(--mono);letter-spacing:-.045em}

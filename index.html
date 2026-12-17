@@ -205,7 +205,7 @@
   <section class="ablation" id="ablation" aria-labelledby="ablation-title">
    <div>
     <h3 id="ablation-title">Comparisons</h3>
-    <p>We compared a plain feedforward network (MLP) with models that stack the last eight observations or process them with an LSTM or a Transformer. We found no significant performance increase between the models so we stayed with the simplest model.</p>
+    <p>We compared a plain feedforward network (MLP) with models that stack the last eight observations or process them with an LSTM or a Transformer. We found no significant performance increase between the models, so we stayed with the simplest model.</p>
    </div>
    <table aria-label="Note F1 by policy">
     <thead>
@@ -223,8 +223,9 @@
   <section class="station-plate" aria-labelledby="deploy-title">
    <div>
    <h3 id="deploy-title">Deployment</h3>
-   <p>The robot taps a few keys to locate the keyboard, then replays the arm and finger movements from simulation.</p>
-   <p class="footnote">The piano records each strike as MIDI so we can compare the performance with the score.</p>
+   <p>We calibrate the piano by pressing keys around the keyboard to find where it sits relative to the robot. We then roll out the policy in simulation and play the resulting trajectory back on the hardware.</p>
+   <p>The Tianji arms run at 500 Hz with a PD and feedforward controller. We smooth the policy's 50 Hz arm targets with a cubic B-spline, and the feedforward term adds the torque each joint needs to accelerate the arm and overcome friction, using inertia and friction values fitted on the real arm. Together these reduce palm tracking error from 5.8 mm with the arm's built-in PD control to under 1 mm. The Sharpa hands follow their finger targets in position mode at 100 Hz.</p>
+   <p class="footnote">The piano records every key press as MIDI, which lets us score each real performance and replay the audio.</p>
    </div>
    <svg class="plate machine" viewBox="0 0 560 266" role="img" aria-label="Tianji arms track joint positions and velocities with PD control and feedforward torque at 500 Hz. Sharpa hands follow position targets at 100 Hz.">
     <image href="assets/station.png" width="498" height="254" x="31" y="5"/>
