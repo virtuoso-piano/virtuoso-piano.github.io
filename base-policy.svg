@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="850" viewBox="0 0 1400 850" role="img" aria-labelledby="title caption">
+<title id="title">Virtuoso — General Policy</title>
+<desc id="caption">Ours on training and unseen pieces, with PPO on training pieces. The first measured checkpoint for the longer experiment is at 1.10 hours. The origin is the shared zero baseline.</desc>
+<rect width="1400" height="850" fill="#f7f3e9"/>
+<text x="62" y="61" font-family="Baskerville, Georgia, 'Times New Roman', serif" font-size="39" fill="#995b10" text-anchor="start" font-style="italic">Virtuoso</text>
+<text x="60" y="136" font-family="Baskerville, Georgia, 'Times New Roman', serif" font-size="67" fill="#24201b" text-anchor="start" >General Policy</text>
+<text x="1340" y="124" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#615a50" text-anchor="end" >133 training pieces   /   15 unseen pieces</text>
+<path d="M63 171 L1338 171" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<path d="M138.0 636 L1200.0 636" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="113" y="643" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="end" >0.00</text>
+<path d="M138.0 542.0 L1200.0 542.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="113" y="549.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="end" >0.25</text>
+<path d="M138.0 448.0 L1200.0 448.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="113" y="455.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="end" >0.50</text>
+<path d="M138.0 354.0 L1200.0 354.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="113" y="361.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="end" >0.75</text>
+<path d="M138.0 260.0 L1200.0 260.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="113" y="267.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="end" >1.00</text>
+<text x="138.0" y="675" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="middle" >0</text>
+<text x="267.9824568561054" y="675" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="middle" >1</text>
+<text x="397.96491371221083" y="675" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="middle" >2</text>
+<text x="527.9473705683163" y="675" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="middle" >3</text>
+<text x="657.9298274244217" y="675" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="middle" >4</text>
+<text x="787.912284280527" y="675" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="middle" >5</text>
+<text x="917.8947411366325" y="675" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="middle" >6</text>
+<text x="1047.8771979927378" y="675" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="middle" >7</text>
+<text x="1177.8596548488433" y="675" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="20" fill="#615a50" text-anchor="middle" >8</text>
+<text x="65" y="218" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#615a50" text-anchor="start" >Note F1</text>
+<text x="660" y="715" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="23" fill="#615a50" text-anchor="middle" >Hours elapsed</text>
+<path d="M690 211 L752 211" fill="none" stroke="#995b10" stroke-width="3.5" />
+<text x="766" y="218" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="23" fill="#995b10" text-anchor="start" >Ours</text>
+<path d="M941 211 L1003 211" fill="none" stroke="#395867" stroke-width="3.5" stroke-dasharray="8 6"/>
+<text x="1017" y="218" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="23" fill="#395867" text-anchor="start" >Unseen</text>
+<path d="M1168 211 L1230 211" fill="none" stroke="#984337" stroke-width="3.5" />
+<text x="1244" y="218" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="23" fill="#984337" text-anchor="start" >PPO</text>
+<polygon fill="#995b10" opacity=".105" points="281.62,309.51 434.78,294.53 587.85,293.85 740.88,295.65 893.93,303.22 1046.96,300.16 1200.00,302.64 1200.00,270.03 1046.96,273.17 893.93,274.26 740.88,278.08 587.85,284.22 434.78,289.97 281.62,303.06"/>
+<polyline fill="none" stroke="#995b10" stroke-width="3.6"  points="138.00,636.00 281.62,305.32 434.78,292.72 587.85,287.63 740.88,284.80 893.93,285.11 1046.96,282.66 1200.00,282.17"/>
+<circle cx="281.62" cy="305.32" r="6" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="434.78" cy="292.72" r="6" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="587.85" cy="287.63" r="6" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="740.88" cy="284.80" r="6" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="893.93" cy="285.11" r="6" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1046.96" cy="282.66" r="6" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1200.00" cy="282.17" r="7.5" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="1334" y="291.1717270634114" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="28" fill="#995b10" text-anchor="end" >0.941</text>
+<polygon fill="#395867" opacity=".105" points="281.62,350.62 434.78,340.18 587.85,329.94 740.88,332.30 893.93,338.39 1046.96,338.77 1200.00,339.56 1200.00,301.31 1046.96,307.61 893.93,309.88 740.88,312.29 587.85,320.11 434.78,328.61 281.62,344.93"/>
+<polyline fill="none" stroke="#395867" stroke-width="3.6" stroke-dasharray="8 6" points="138.00,636.00 281.62,346.95 434.78,333.69 587.85,324.19 740.88,320.90 893.93,321.46 1046.96,320.00 1200.00,318.48"/>
+<circle cx="281.62" cy="346.95" r="6" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="434.78" cy="333.69" r="6" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="587.85" cy="324.19" r="6" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="740.88" cy="320.90" r="6" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="893.93" cy="321.46" r="6" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1046.96" cy="320.00" r="6" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1200.00" cy="318.48" r="7.5" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="1334" y="327.47505250351617" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="28" fill="#395867" text-anchor="end" >0.844</text>
+<polygon fill="#984337" opacity=".105" points="138.00,636.00 164.12,636.00 216.89,635.72 287.80,632.23 359.03,627.95 430.51,624.84 457.44,623.27 508.64,619.02 580.28,611.55 717.03,590.85 853.74,562.77 990.67,544.14 990.67,527.90 853.74,545.15 717.03,575.00 580.28,598.89 508.64,605.31 457.44,614.69 430.51,614.39 359.03,623.36 287.80,630.95 216.89,635.59 164.12,636.00 138.00,636.00"/>
+<polyline fill="none" stroke="#984337" stroke-width="3.6"  points="138.00,636.00 164.12,636.00 216.89,635.66 287.80,631.57 359.03,626.05 430.51,620.93 457.44,619.87 508.64,613.20 580.28,603.37 717.03,584.16 853.74,556.70 990.67,534.10"/>
+<circle cx="164.12" cy="636.00" r="6" fill="#984337" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="216.89" cy="635.66" r="6" fill="#984337" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="287.80" cy="631.57" r="6" fill="#984337" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="359.03" cy="626.05" r="6" fill="#984337" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="430.51" cy="620.93" r="6" fill="#984337" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="457.44" cy="619.87" r="6" fill="#984337" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="508.64" cy="613.20" r="6" fill="#984337" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="580.28" cy="603.37" r="6" fill="#984337" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="717.03" cy="584.16" r="6" fill="#984337" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="853.74" cy="556.70" r="6" fill="#984337" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="990.67" cy="534.10" r="7.5" fill="#984337" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="1009.6714854555098" y="541.0987741902993" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="22" fill="#984337" text-anchor="start" >0.271</text>
+<circle cx="138.00" cy="636.00" r="6" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<path d="M63 744 L1338 744" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="62" y="785" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="21" fill="#615a50" text-anchor="start" >Mean note F1 across three runs. Training scores cover 14 pieces for ours and 133 for PPO.</text>
+<text x="62" y="820" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="21" fill="#615a50" text-anchor="start" >Our first evaluation was at 1.10 hours. PPO resumed from its two-hour checkpoint with a fresh optimizer.</text>
+</svg>

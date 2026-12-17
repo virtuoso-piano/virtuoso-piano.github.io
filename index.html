@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0a09">
+<meta name="description" content="A robot learns piano in simulation and plays a real recital. Watch the film, compare live audio with MIDI, and compose a short melody.">
+<title>Virtuoso</title>
+<link rel="canonical" href="https://virtuoso-piano.github.io/">
+<link rel="icon" href="assets/keys.svg">
+<link rel="stylesheet" href="style.css?v=stageplay2">
+<link rel="stylesheet" href="recordings.css?v=seek2">
+<link rel="stylesheet" href="simulation.css?v=general2">
+<link rel="stylesheet" href="menus.css?v=figures1">
+<script type="module" src="main.js?v=stageplay2"></script>
+<script type="module" src="learning.js?v=six-hours"></script>
+</head>
+<body>
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19M13 4l8 8-8 8"/></symbol>
+ <symbol id="launch" viewBox="0 0 24 24"><path d="M12 4H3v17h17V12M9 15 22 2M13 2h9v9"/></symbol>
+ <symbol id="x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+</svg>
+<a class="skip" href="#recordings">Skip to recordings</a>
+<header>
+ <div class="wrap top">
+ <a class="brand" href="#film" aria-label="Virtuoso home"><img src="assets/keys.svg" width="46" height="22" alt=""></a>
+ </div>
+</header>
+<main>
+<section id="film">
+ <div class="wrap hero">
+ <div class="intro">
+ <h1 class="logotype" aria-label="Virtuoso"><i>V<span class="musical-i">i</span>rtuoso</i></h1>
+ <div class="byline">
+  <ul class="authors" aria-label="Authors">
+   <li><a href="https://adamrashid96.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Adam Rashid, MIT">Adam Rashid<sup aria-hidden="true">1</sup></a></li>
+   <li><a href="https://www.sartk.com/" target="_blank" rel="noopener noreferrer" aria-label="Sarthak Kamat, Stanford">Sarthak Kamat<sup aria-hidden="true">2</sup></a></li>
+   <li><a href="https://people.eecs.berkeley.edu/~kanazawa/" target="_blank" rel="noopener noreferrer" aria-label="Angjoo Kanazawa, UC Berkeley">Angjoo Kanazawa<sup aria-hidden="true">3</sup></a></li>
+   <li><a href="https://web.mit.edu/phillipi/" target="_blank" rel="noopener noreferrer" aria-label="Phillip Isola, MIT">Phillip Isola<sup aria-hidden="true">1</sup></a></li>
+  </ul>
+  <ul class="affiliations" aria-label="Affiliations">
+   <li><sup>1</sup>MIT</li>
+   <li><sup>2</sup>Stanford</li>
+   <li><sup>3</sup>UC Berkeley</li>
+  </ul>
+ </div>
+ </div>
+ <button id="watch" class="photograph" type="button" aria-label="Play the film" aria-haspopup="dialog" aria-controls="cinema">
+  <picture><source media="(max-width: 700px)" srcset="assets/hero0.jpg"><img fetchpriority="high" src="assets/hero5.jpg" alt="White robot arms and silver hands playing a black piano" draggable="false"></picture>
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4.9a1.9 1.9 0 0 1 2.85-1.65l19.2 11.1a1.9 1.9 0 0 1 0 3.3l-19.2 11.1A1.9 1.9 0 0 1 7 27.1Z"/></svg>
+ </button>
+ </div>
+ <section class="wrap program" id="program" aria-label="Film program" hidden>
+   <div class="program-bar">
+    <h2 class="cap">Program</h2>
+    <span class="mono chapter-count"><strong id="movement">01</strong> / <span id="movement-total"></span></span>
+    <button id="movement-jump"><span id="movement-title"></span><span id="movement-credit"></span></button>
+    <div class="program-steps">
+     <button class="circle" id="earlier" aria-label="Previous film chapter"><svg class="left"><use href="#arrow"/></svg></button>
+     <button class="circle" id="later" aria-label="Next film chapter"><svg><use href="#arrow"/></svg></button>
+    </div>
+   </div>
+   <div class="score-scroll">
+    <div class="film-score" role="group" aria-label="Choose a film chapter"></div>
+   </div>
+ </section>
+</section>
+<section id="recordings" class="wrap">
+ <div class="sectiontitle"><h2>Recordings</h2><span class="mono" id="piece-count">14 pieces</span></div>
+ <div class="selected">
+   <div class="screen" id="take-window">
+    <video id="take" playsinline preload="none" aria-label="Live recording"></video>
+    <button class="playhead" aria-label="Play recording">
+     <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 4.9a1.9 1.9 0 0 1 2.85-1.65l19.2 11.1a1.9 1.9 0 0 1 0 3.3l-19.2 11.1A1.9 1.9 0 0 1 7 27.1Z"/></svg>
+    </button>
+   </div>
+   <audio id="midi" preload="none"></audio>
+   <h3 id="song" aria-live="polite"></h3>
+   <div id="roll">
+    <canvas aria-hidden="true"></canvas>
+    <input type="range" min="0" max="1" step=".01" value="0" aria-label="Seek through the recorded notes">
+   </div>
+   <div class="listen">
+    <div class="switch" role="group" aria-label="Recording audio">
+     <button id="mic" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="13" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>Recorded audio</button>
+     <button id="keys" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 25 20"><path d="M1 2h23v16H1zM7 11v7M12.5 11v7M18 11v7"/><path stroke-width="2.8" stroke-linecap="butt" d="M7 2v9M12.5 2v9M18 2v9"/></svg>MIDI</button>
+    </div>
+    <span id="timing"><span id="elapsed-take">00:00</span><span>/</span><span id="length-take"></span></span>
+   </div>
+ </div>
+ <div id="songs" role="group" aria-label="Choose a piece"></div>
+</section>
+<div class="day">
+<section id="simulation" class="wrap" aria-labelledby="simulation-title">
+ <div class="study-intro">
+  <h2 id="simulation-title">Simulation</h2>
+ </div>
+ <div id="sim-player" role="group" aria-label="Simulation player">
+  <div id="sim-window">
+   <video id="sim" playsinline preload="none" poster="sim/wide/fantaisie_impromptu.jpg" aria-label="Piano simulation"></video>
+  </div>
+  <div class="study-controls">
+   <button id="sim-toggle" aria-label="Play simulation">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+     <path class="show-paused" d="M5 3.9a1.2 1.2 0 0 1 1.8-1L21 11a1.16 1.16 0 0 1 0 2L6.8 21.1a1.2 1.2 0 0 1-1.8-1Z"/>
+     <path class="show-playing" d="M5 3H10V21H5ZM14 3H19V21H14Z"/>
+    </svg>
+   </button>
+   <input type="range" min="0" max="364.76" value="0" step=".01" id="sim-seek" aria-label="Seek through simulation">
+   <span class="sim-clock mono"><time id="sim-time">00:00</time><span> / </span><time id="sim-length">06:05</time></span>
+   <button id="sim-rate" class="mono" aria-label="Play at half speed" title="Play at half speed">1×</button>
+   <button id="sim-sound" aria-label="Mute simulation">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="show-audible" d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/><path class="show-muted" d="m16 10 5 5m0-5-5 5"/></svg>
+   </button>
+   <button id="sim-expand" aria-label="Enter fullscreen" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="show-inline" d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/><path class="show-full" d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/></svg>
+   </button>
+  </div>
+ </div>
+ <div class="study-footer">
+  <div class="study-piece" aria-live="polite" aria-atomic="true">
+   <h3 id="sim-title"></h3>
+   <span id="sim-credit"></span>
+  </div>
+  <div class="study-nav">
+   <label class="study-picker">
+    <span id="sim-browse">Browse pieces</span>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg>
+    <select id="sim-pick" aria-label="Choose a simulation"></select>
+   </label>
+   <button class="circle" id="prev" aria-label="Previous simulation"><svg class="left" aria-hidden="true"><use href="#arrow"/></svg></button>
+   <button class="circle" id="next" aria-label="Next simulation"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+ </div>
+</section>
+<section id="method" class="wrap" aria-labelledby="method-title">
+ <div class="method-column">
+ <div class="method-copy">
+  <h2 id="method-title">Method</h2>
+  <p>We pretrain a general policy on 133 piano pieces in simulation.<sup><a href="#piano-sources" role="doc-noteref" aria-label="Footnote 1, piano and data sources">1</a></sup> We also train a <em>world model</em><sup><a href="#model-source" role="doc-noteref" aria-label="Footnote 2, SuperMimic">2</a></sup> to predict how the robot’s hands move and how the keys respond.</p>
+  <p>Every 20 ms, the policy combines the current joint and key positions with about a second of upcoming notes to set targets for the wrists, fingers and sustain pedal.</p>
+  <p>The policy practices inside the model. Gradients flow back through the predicted movements, so a late note can teach the policy to move a finger earlier.</p>
+  <p>Across those pieces, ours learned faster than PPO.</p>
+  <aside class="method-notes" aria-label="Method references">
+   <div id="piano-sources" role="doc-footnote" tabindex="-1">
+    <sup>1</sup>
+    <span>We used the <a href="https://arxiv.org/abs/1904.10237" title="Statistical Learning and Estimation of Piano Fingering">Piano Fingering Dataset</a> (Nakamura et al., 2020) and adapted the piano from <a href="https://proceedings.mlr.press/v229/zakka23a.html" title="RoboPianist, Zakka et al., 2023">RoboPianist</a>. For dynamics tests, we aligned note velocities from <a href="https://zenodo.org/records/7182820" title="ATEPP v1.1, Zhang et al., 2022">ATEPP</a> to selected scores.</span>
+   </div>
+   <div id="model-source" role="doc-footnote" tabindex="-1">
+    <sup>2</sup>
+    <span>Our training method builds on <a href="https://arxiv.org/abs/2610.28480">SuperMimic</a> (Liao et al., 2026).</span>
+   </div>
+  </aside>
+ </div>
+ </div>
+ <div class="learning-figures">
+  <figure id="base-policy" class="learning" aria-labelledby="base-title">
+   <h3 id="base-title">General Policy</h3>
+   <div class="curve-key">
+    <span class="curve-ours">Ours <b></b></span>
+    <span class="curve-unseen">Unseen <b></b></span>
+    <span class="curve-ppo">PPO <b></b></span>
+   </div>
+   <div class="curve-plot">
+    <svg aria-hidden="true"></svg>
+    <input type="range" min="0" step="1" aria-label="Inspect general policy scores" aria-describedby="base-caption">
+   </div>
+   <button class="curve-axis" type="button"><span>Elapsed time (hours)</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 7h15l-4-4M18 13H3l4 4"/></svg></button>
+   <figcaption id="base-caption">The general policy averaged 0.844 note F1 on 15 unseen pieces. Training scores cover 14 pieces for ours and 133 for PPO. PPO resumed from its two-hour checkpoint with a fresh optimizer.</figcaption>
+  </figure>
+  <figure id="single-piece" class="learning" aria-labelledby="single-title">
+   <div class="curve-heading">
+    <h3 id="single-title">Single-Piece Policy <i>from Scratch</i></h3>
+    <div id="piece-choice"><select id="curve-piece" aria-label="Choose a single piece"><option value="solo">All seven pieces</option></select><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 7 6 6 6-6"/></svg></div>
+   </div>
+   <div class="curve-key">
+    <span class="curve-ours">Ours <b></b></span>
+    <span class="curve-ppo">PPO <b></b></span>
+   </div>
+   <div class="curve-plot">
+    <svg aria-hidden="true"></svg>
+    <input type="range" min="0" step="1" aria-label="Inspect single-piece policy scores from scratch" aria-describedby="single-caption">
+   </div>
+   <button class="curve-axis" type="button"><span>Training time (minutes)</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 7h15l-4-4M18 13H3l4 4"/></svg></button>
+   <figcaption id="single-caption">Each curve averages three runs per piece across seven pieces.</figcaption>
+  </figure>
+  <figure id="practice" class="learning" aria-labelledby="practice-title">
+   <div class="curve-heading">
+    <h3 id="practice-title">New Song Fine-Tuning</h3>
+    <button type="button" class="curve-zoom" aria-controls="adaptation-plot">Show full run</button>
+   </div>
+   <div class="curve-key">
+    <span class="curve-ours">Fine-tuned <b></b></span>
+    <span class="curve-unseen">From scratch <b></b></span>
+   </div>
+   <div class="curve-plot" id="adaptation-plot">
+    <svg aria-hidden="true"></svg>
+    <input type="range" min="0" step="1" aria-label="Compare fine-tuning and training from scratch" aria-describedby="practice-caption">
+   </div>
+   <div class="curve-axis">Elapsed minutes per piece</div>
+   <figcaption id="practice-caption">On 15 new pieces, fine-tuning raised mean note F1 from 0.693 to 0.944 in about three minutes. We trained from scratch on seven pieces in a separate experiment with different settings.</figcaption>
+  </figure>
+ </div>
+ <section id="instrument" aria-label="From the score to the piano">
+  <section class="ablation" id="ablation" aria-labelledby="ablation-title">
+   <div>
+    <h3 id="ablation-title">Comparisons</h3>
+    <p>We compared a plain feedforward network (MLP) with models that stack the last eight observations or process them with an LSTM or a Transformer.</p>
+   </div>
+   <table>
+    <caption>Final note F1 in simulation <span>One seed per variant</span></caption>
+    <thead>
+     <tr><th scope="col" rowspan="2">Policy</th><th scope="col" rowspan="2">Single-Piece Policy</th><th scope="colgroup" colspan="2">General Policy</th></tr>
+     <tr><th scope="col">Seen</th><th scope="col">Unseen</th></tr>
+    </thead>
+    <tbody>
+     <tr><th scope="row">Plain MLP</th><td><strong>0.934</strong></td><td>0.887</td><td>0.787</td></tr>
+     <tr><th scope="row">MLP + stacked frames</th><td>0.930</td><td>0.897</td><td>0.795</td></tr>
+     <tr><th scope="row">MLP + LSTM</th><td>0.928</td><td>0.889</td><td>0.789</td></tr>
+     <tr><th scope="row">MLP + Transformer</th><td>0.932</td><td><strong>0.899</strong></td><td><strong>0.802</strong></td></tr>
+    </tbody>
+   </table>
+  </section>
+  <section class="station-plate" aria-labelledby="deploy-title">
+   <div>
+   <h3 id="deploy-title">Deployment</h3>
+   <p>The robot taps a few keys to locate the keyboard, then replays the arm and finger movements from simulation.</p>
+   <p class="footnote">The piano records each strike as MIDI so we can compare the performance with the score.</p>
+   </div>
+   <svg class="plate machine" viewBox="0 0 560 266" role="img" aria-label="Tianji arms track joint positions and velocities with PD control and feedforward torque at 500 Hz. Sharpa hands follow position targets at 100 Hz.">
+    <image href="assets/station.png" width="498" height="254" x="31" y="5"/>
+    <g class="brass">
+     <path d="M2 110h157l36-41M555 110H411l-62 50"/>
+     <circle cx="195" cy="69" r="4" fill="currentColor"/><circle cx="349" cy="160" r="4" fill="currentColor"/>
+    </g>
+    <g text-anchor="start">
+     <text x="2" y="36">Tianji arms</text>
+     <text x="2" y="71" class="rate">500 Hz</text>
+     <text x="2" y="96" class="aside">PD + feedforward</text>
+    </g>
+    <g text-anchor="end">
+     <text x="558" y="36">Sharpa hands</text>
+     <text x="558" y="71" class="rate">100 Hz</text>
+     <text x="558" y="96" class="aside">Position control</text>
+    </g>
+   </svg>
+  </section>
+ </section>
+</section>
+</div>
+<section id="play" class="wrap" aria-labelledby="play-heading">
+ <div class="sectiontitle">
+  <div>
+   <h2 id="play-heading">Try it Yourself</h2>
+   <p id="instruction">Choose a piece, edit the notes or import a MIDI file. We didn’t train the policy specifically for any of these ten arrangements.</p>
+  </div>
+  <div class="transport">
+   <button id="hear">Hear melody</button>
+   <button id="try" class="pill" aria-controls="result"><span class="tri"></span>Play in 3D</button>
+  </div>
+ </div>
+ <div class="roll-head">
+ <div class="score-source">
+ <h3 id="song-title" hidden></h3>
+ <label class="pick"><select id="score" aria-label="Choose a melody"></select><svg class="down"><use href="#arrow"/></svg></label>
+ <button id="import-midi"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h6l2-3h7a2 2 0 0 1 2 2v3M4 20h14a2 2 0 0 0 2-1.5l2-7.5H7a2 2 0 0 0-2 1.5L3 20V7"/></svg>Import MIDI</button>
+ <input id="midi-file" type="file" accept=".mid,.midi,audio/midi,audio/x-midi" hidden>
+ </div>
+ <button id="back-editor" hidden>Back to editor</button>
+ <div class="tools"><span>Tempo</span><button id="slower" class="circle" aria-label="Slower">−</button><output id="tempo" class="mono"></output><button class="circle" id="faster" aria-label="Faster">+</button><button id="clear">Clear</button></div>
+ </div>
+ <dialog id="midi-panel" aria-labelledby="midi-heading">
+  <form id="midi-form">
+   <h3 id="midi-heading">Import MIDI</h3>
+   <p id="midi-name"></p>
+   <div class="midi-modes" role="group" aria-label="Import mode">
+    <button type="button" id="midi-all" aria-pressed="true">Full song</button>
+    <button type="button" id="midi-clip" aria-pressed="false">Edit excerpt</button>
+   </div>
+   <label>Track<select id="midi-track" aria-label="Track"></select></label>
+   <div class="midi-fields" hidden>
+    <label>Start beat<input id="midi-start" type="number" min="1" step="1" required></label>
+    <label>Beats<input id="midi-length" type="number" min="1" max="16" step="1" required></label>
+    <label>Semitones<input id="midi-shift" type="number" min="-72" max="72" step="1" required></label>
+   </div>
+   <p id="midi-summary" role="status"></p>
+   <button type="button" id="midi-fit" hidden></button>
+   <p class="midi-note"></p>
+   <div class="midi-actions"><button type="button" id="midi-back">Cancel</button><button class="pill" id="midi-use" type="submit">Import</button></div>
+  </form>
+ </dialog>
+ <div id="song-player" hidden>
+  <div class="song-bar">
+   <span id="song-time" class="mono"></span>
+   <span id="song-info"></span>
+   <button id="song-midi">Hear MIDI</button>
+   <button class="pill" id="song-play" aria-controls="result"><span class="tri"></span>Play in 3D</button>
+  </div>
+  <div class="song-roll">
+   <canvas id="song-map" aria-hidden="true"></canvas>
+   <div id="song-unready"></div><div id="song-marker"></div>
+   <input type="range" id="song-seek" min="0" step="0.01" value="0" aria-label="Song position">
+  </div>
+ </div>
+ <div id="scroll"><div class="piano">
+  <div class="bars" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+  <div id="keyboard"></div><div id="grid" role="group" aria-label="Melody editor" tabindex="0" aria-describedby="hint"></div>
+ </div></div>
+ <div class="score-key" id="score-key" hidden>
+   <button id="show-digits" aria-pressed="true" aria-controls="grid" title="Show planned hands and finger numbers">Fingering</button>
+   <div id="digit-key">
+     <span class="hand-l">Left</span><span class="hand-r">Right</span>
+     <span>1 thumb – 5 little finger</span>
+   </div>
+   <span id="miss-key" hidden>Missed</span>
+ </div>
+ <p id="hint">Click to add or remove notes. Drag to move or resize. Drop a MIDI file here to import it.</p>
+ <div id="feedback" role="status"></div>
+ <div id="result" hidden>
+  <div class="stage-bar">
+   <div class="stage-credit"><span id="take-type" class="cap"></span><span id="take-score" role="status"></span>
+    <button id="policy-test" hidden>Run on GPU</button>
+   </div>
+   <div id="stage-views" role="group" aria-label="3D camera">
+    <button data-view="hands" aria-pressed="true">Hands</button>
+    <button data-view="overhead" aria-pressed="false">Overhead</button>
+    <button data-view="wide" aria-pressed="false">Wide</button>
+   </div>
+   <button type="button" id="stage-play" aria-label="Play 3D performance" aria-controls="robot-stage"><span class="tri" aria-hidden="true"></span>Play</button>
+  </div>
+  <div class="stage-surface">
+   <canvas id="robot-stage" tabindex="0" aria-label="3D piano and robot. Drag to rotate, or use the arrow keys. Home resets the view."></canvas>
+   <span id="strike" class="mono" aria-hidden="true"></span>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="wrap">
+ <a href="#film" class="brand"><img src="assets/keys.svg" alt="" width="36" height="18"><span class="logotype"><i>Virtuoso</i></span></a>
+ <button id="share">Share <svg><use href="#launch"/></svg></button>
+ <a href="#film">Back to film <svg class="up"><use href="#arrow"/></svg></a>
+</footer>
+<dialog id="cinema" aria-label="Virtuoso film">
+ <div id="film-player" tabindex="-1">
+  <div class="film-stage">
+   <video playsinline preload="none" id="feature" poster="assets/hero5.jpg" src="https://superpianist.abrashid.chatgpt.site/recital/uhd1/film.mp4" aria-label="Virtuoso recital film"></video>
+   <div class="film-bar">
+    <span class="logotype"><i>Virtuoso</i></span>
+    <label class="pick"><select id="chapters" aria-label="Film chapters"></select><svg class="down"><use href="#arrow"/></svg></label>
+    <button class="circle" id="close" aria-label="Close film"><svg><use href="#x"/></svg></button>
+   </div>
+   <div class="film-controls" role="group" aria-label="Film controls">
+    <button id="play-film" aria-label="Play"><svg viewBox="0 0 24 24">
+     <path class="if-paused" fill="currentColor" stroke="none" d="M6 3 21 12 6 21Z"/>
+     <path class="if-playing" fill="currentColor" stroke="none" d="M5 4h5v16H5zM14 4h5v16h-5z"/>
+    </svg></button>
+    <time id="elapsed">00:00</time>
+    <input id="seek-film" aria-label="Seek in film" type="range" min="0" max="306.673" value="0" step=".05">
+    <time id="film-duration">05:07</time>
+    <button id="film-sound" aria-label="Mute"><svg viewBox="0 0 24 24">
+     <path d="M3 9H7L12 5V19L7 15H3Z"/>
+     <path class="if-audible" d="M15.5 8.5a5 5 0 0 1 0 7M18.4 5.6a9 9 0 0 1 0 12.8"/>
+     <path class="if-muted" d="m16 10 5 5m0-5-5 5"/>
+    </svg></button>
+    <input id="film-volume" type="range" min="0" max="1" step=".01" value="1" aria-label="Film volume">
+    <button id="expand-film" aria-label="Enter fullscreen" hidden><svg viewBox="0 0 24 24">
+     <path class="if-window" d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5"/>
+     <path class="if-full" d="M8 4v5H3m18 0h-5V4m0 16v-5h5M3 15h5v5"/>
+    </svg></button>
+   </div>
+   <div id="film-status" role="status" hidden></div>
+  </div>
+  <div id="film-score-slot" role="region" aria-label="Film program"></div>
+ </div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

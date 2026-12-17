@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1090" viewBox="0 0 1600 1090" role="img" aria-labelledby="title caption">
+<title id="title">Virtuoso — Learning to play the piano</title>
+<desc id="caption">Three seeds per training recipe. Top row by training time and bottom row by simulator steps.</desc>
+<rect width="1600" height="1090" fill="#f7f3e9"/>
+<text x="58" y="57" font-family="Baskerville, Georgia, 'Times New Roman', serif" font-size="38" fill="#995b10" text-anchor="start" font-style="italic">Virtuoso</text>
+<text x="56" y="123" font-family="Baskerville, Georgia, 'Times New Roman', serif" font-size="64" fill="#24201b" text-anchor="start" >Learning to play the piano</text>
+<path d="M1096 105 L1151 105" fill="none" stroke="#995b10" stroke-width="3.4" />
+<circle cx="1124.00" cy="105.00" r="5.5" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="1165" y="113" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#995b10" text-anchor="start" >Ours</text>
+<path d="M1376 105 L1431 105" fill="none" stroke="#395867" stroke-width="3.4" stroke-dasharray="8 6"/>
+<circle cx="1404.00" cy="105.00" r="5.5" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="1445" y="113" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="24" fill="#395867" text-anchor="start" >PPO</text>
+<path d="M58 152 L1542 152" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="56" y="218" font-family="Baskerville, Georgia, 'Times New Roman', serif" font-size="35" fill="#24201b" text-anchor="start" >One policy for 133 pieces</text>
+<path d="M110.0 521.0 L440.0 521.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="100" y="527.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.00</text>
+<path d="M110.0 470.5 L440.0 470.5" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="100" y="476.5" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.25</text>
+<path d="M110.0 420.0 L440.0 420.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="100" y="426.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.50</text>
+<path d="M110.0 369.5 L440.0 369.5" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="100" y="375.5" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.75</text>
+<path d="M110.0 319.0 L440.0 319.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="100" y="325.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >1.00</text>
+<text x="110.0" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >0</text>
+<text x="192.5" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >30</text>
+<text x="275.0" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >60</text>
+<text x="357.5" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >90</text>
+<text x="440.0" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >120</text>
+<polygon fill="#995b10" opacity=".11" points="110.00,521.00 137.50,392.00 192.50,362.70 275.00,354.23 357.50,353.49 440.00,353.60 440.00,344.67 357.50,346.88 275.00,351.49 192.50,361.64 137.50,384.79 110.00,521.00"/>
+<polyline fill="none" stroke="#995b10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  points="110.00,521.00 137.50,388.72 192.50,362.32 275.00,352.92 357.50,349.23 440.00,347.70"/>
+<circle cx="110.00" cy="521.00" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="137.50" cy="388.72" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="192.50" cy="362.32" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="275.00" cy="352.92" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="357.50" cy="349.23" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="440.00" cy="347.70" r="6" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="517" y="353.70098012" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="19" fill="#995b10" text-anchor="end" >0.858</text>
+<polygon fill="#395867" opacity=".11" points="110.00,521.00 137.50,521.00 192.50,520.85 275.00,518.98 357.50,516.68 440.00,515.01 440.00,509.39 357.50,514.21 275.00,518.29 192.50,520.78 137.50,521.00 110.00,521.00"/>
+<polyline fill="none" stroke="#395867" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" points="110.00,521.00 137.50,521.00 192.50,520.82 275.00,518.62 357.50,515.66 440.00,512.90"/>
+<circle cx="110.00" cy="521.00" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="137.50" cy="521.00" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="192.50" cy="520.82" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="275.00" cy="518.62" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="357.50" cy="515.66" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="440.00" cy="512.90" r="6" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="517" y="518.90425612" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="19" fill="#395867" text-anchor="end" >0.040</text>
+<path d="M110.0 887.0 L440.0 887.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="100" y="893.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.00</text>
+<path d="M110.0 836.5 L440.0 836.5" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="100" y="842.5" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.25</text>
+<path d="M110.0 786.0 L440.0 786.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="100" y="792.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.50</text>
+<path d="M110.0 735.5 L440.0 735.5" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="100" y="741.5" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.75</text>
+<path d="M110.0 685.0 L440.0 685.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="100" y="691.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >1.00</text>
+<text x="110.0" y="918" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >0</text>
+<text x="220.0" y="918" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >4.2M</text>
+<text x="440.0" y="918" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >12.6M</text>
+<polygon fill="#995b10" opacity=".11" points="110.00,887.00 220.00,734.76 440.00,719.53 440.00,714.96 220.00,730.53 110.00,887.00"/>
+<polyline fill="none" stroke="#995b10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  points="110.00,887.00 220.00,732.23 440.00,716.83"/>
+<circle cx="110.00" cy="887.00" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="220.00" cy="732.23" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="440.00" cy="716.83" r="6" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="517" y="722.83244674" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="19" fill="#995b10" text-anchor="end" >0.842</text>
+<polygon fill="#395867" opacity=".11" points="110.00,887.00 220.00,887.00 440.00,887.00 440.00,887.00 220.00,887.00 110.00,887.00"/>
+<polyline fill="none" stroke="#395867" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" points="110.00,887.00 220.00,887.00 440.00,887.00"/>
+<circle cx="110.00" cy="887.00" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="220.00" cy="887.00" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="440.00" cy="887.00" r="6" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="517" y="893.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="19" fill="#395867" text-anchor="end" >0.000</text>
+<text x="561" y="218" font-family="Baskerville, Georgia, 'Times New Roman', serif" font-size="35" fill="#24201b" text-anchor="start" >15 unseen pieces</text>
+<path d="M615.0 521.0 L945.0 521.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="605" y="527.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.00</text>
+<path d="M615.0 470.5 L945.0 470.5" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="605" y="476.5" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.25</text>
+<path d="M615.0 420.0 L945.0 420.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="605" y="426.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.50</text>
+<path d="M615.0 369.5 L945.0 369.5" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="605" y="375.5" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.75</text>
+<path d="M615.0 319.0 L945.0 319.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="605" y="325.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >1.00</text>
+<text x="615.0" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >0</text>
+<text x="697.5" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >30</text>
+<text x="780.0" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >60</text>
+<text x="862.5" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >90</text>
+<text x="945.0" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >120</text>
+<polygon fill="#995b10" opacity=".11" points="615.00,521.00 642.50,400.85 697.50,387.82 780.00,386.47 862.50,390.15 945.00,394.59 945.00,384.68 862.50,383.94 780.00,380.94 697.50,383.61 642.50,395.22 615.00,521.00"/>
+<polyline fill="none" stroke="#995b10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  points="615.00,521.00 642.50,398.83 697.50,385.41 780.00,384.21 862.50,386.43 945.00,388.94"/>
+<circle cx="615.00" cy="521.00" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="642.50" cy="398.83" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="697.50" cy="385.41" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="780.00" cy="384.21" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="862.50" cy="386.43" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="945.00" cy="388.94" r="6" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="1022" y="394.9428939" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="19" fill="#995b10" text-anchor="end" >0.654</text>
+<polygon fill="#395867" opacity=".11" points="615.00,521.00 642.50,521.00 697.50,521.00 780.00,519.76 862.50,517.62 945.00,515.57 945.00,512.77 862.50,515.41 780.00,519.34 697.50,520.56 642.50,521.00 615.00,521.00"/>
+<polyline fill="none" stroke="#395867" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" points="615.00,521.00 642.50,521.00 697.50,520.83 780.00,519.51 862.50,516.29 945.00,514.03"/>
+<circle cx="615.00" cy="521.00" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="642.50" cy="521.00" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="697.50" cy="520.83" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="780.00" cy="519.51" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="862.50" cy="516.29" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="945.00" cy="514.03" r="6" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="1022" y="520.0284750000001" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="19" fill="#395867" text-anchor="end" >0.035</text>
+<path d="M615.0 887.0 L945.0 887.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="605" y="893.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.00</text>
+<path d="M615.0 836.5 L945.0 836.5" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="605" y="842.5" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.25</text>
+<path d="M615.0 786.0 L945.0 786.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="605" y="792.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.50</text>
+<path d="M615.0 735.5 L945.0 735.5" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="605" y="741.5" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.75</text>
+<path d="M615.0 685.0 L945.0 685.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="605" y="691.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >1.00</text>
+<text x="615.0" y="918" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >0</text>
+<text x="725.0" y="918" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >4.2M</text>
+<text x="945.0" y="918" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >12.6M</text>
+<polygon fill="#995b10" opacity=".11" points="615.00,887.00 725.00,754.25 945.00,754.44 945.00,746.98 725.00,750.29 615.00,887.00"/>
+<polyline fill="none" stroke="#995b10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  points="615.00,887.00 725.00,752.09 945.00,751.12"/>
+<circle cx="615.00" cy="887.00" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="725.00" cy="752.09" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="945.00" cy="751.12" r="6" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="1022" y="757.12239114" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="19" fill="#995b10" text-anchor="end" >0.673</text>
+<polygon fill="#395867" opacity=".11" points="615.00,887.00 725.00,887.00 945.00,887.00 945.00,887.00 725.00,887.00 615.00,887.00"/>
+<polyline fill="none" stroke="#395867" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" points="615.00,887.00 725.00,887.00 945.00,887.00"/>
+<circle cx="615.00" cy="887.00" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="725.00" cy="887.00" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="945.00" cy="887.00" r="6" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="1022" y="893.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="19" fill="#395867" text-anchor="end" >0.000</text>
+<text x="1066" y="218" font-family="Baskerville, Georgia, 'Times New Roman', serif" font-size="35" fill="#24201b" text-anchor="start" >Seven individual policies</text>
+<path d="M1120.0 521.0 L1450.0 521.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="1110" y="527.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.00</text>
+<path d="M1120.0 470.5 L1450.0 470.5" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="1110" y="476.5" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.25</text>
+<path d="M1120.0 420.0 L1450.0 420.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="1110" y="426.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.50</text>
+<path d="M1120.0 369.5 L1450.0 369.5" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="1110" y="375.5" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.75</text>
+<path d="M1120.0 319.0 L1450.0 319.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="1110" y="325.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >1.00</text>
+<text x="1120.0" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >0</text>
+<text x="1175.0" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >60</text>
+<text x="1230.0" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >120</text>
+<text x="1285.0" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >180</text>
+<text x="1340.0" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >240</text>
+<text x="1395.0" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >300</text>
+<text x="1450.0" y="552" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >360</text>
+<polygon fill="#995b10" opacity=".11" points="1120.00,521.00 1129.17,380.01 1147.50,355.11 1175.00,351.09 1202.50,349.81 1230.00,348.00 1257.50,346.21 1285.00,345.76 1340.00,345.67 1395.00,344.56 1450.00,342.46 1450.00,332.03 1395.00,332.33 1340.00,333.55 1285.00,334.46 1257.50,334.63 1230.00,335.90 1202.50,337.26 1175.00,341.44 1147.50,349.69 1129.17,378.54 1120.00,521.00"/>
+<polyline fill="none" stroke="#995b10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  points="1120.00,521.00 1129.17,379.34 1147.50,352.21 1175.00,346.46 1202.50,344.24 1230.00,342.72 1257.50,341.67 1285.00,341.61 1340.00,341.51 1395.00,340.29 1450.00,338.39"/>
+<circle cx="1120.00" cy="521.00" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1129.17" cy="379.34" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1147.50" cy="352.21" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1175.00" cy="346.46" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1202.50" cy="344.24" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1230.00" cy="342.72" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1257.50" cy="341.67" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1285.00" cy="341.61" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1340.00" cy="341.51" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1395.00" cy="340.29" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1450.00" cy="338.39" r="6" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="1527" y="344.38604302" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="19" fill="#995b10" text-anchor="end" >0.904</text>
+<polygon fill="#395867" opacity=".11" points="1120.00,521.00 1129.17,521.00 1147.50,496.78 1175.00,440.72 1202.50,416.48 1230.00,401.00 1257.50,391.95 1285.00,384.03 1340.00,375.47 1395.00,369.12 1450.00,363.23 1450.00,361.84 1395.00,366.16 1340.00,371.62 1285.00,382.15 1257.50,389.93 1230.00,398.76 1202.50,413.39 1175.00,438.77 1147.50,488.55 1129.17,518.41 1120.00,521.00"/>
+<polyline fill="none" stroke="#395867" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" points="1120.00,521.00 1129.17,519.67 1147.50,493.04 1175.00,439.84 1202.50,415.03 1230.00,399.60 1257.50,390.76 1285.00,383.33 1340.00,372.98 1395.00,367.57 1450.00,362.66"/>
+<circle cx="1120.00" cy="521.00" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1129.17" cy="519.67" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1147.50" cy="493.04" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1175.00" cy="439.84" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1202.50" cy="415.03" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1230.00" cy="399.60" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1257.50" cy="390.76" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1285.00" cy="383.33" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1340.00" cy="372.98" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1395.00" cy="367.57" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1450.00" cy="362.66" r="6" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="1527" y="368.65516536" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="19" fill="#395867" text-anchor="end" >0.784</text>
+<path d="M1120.0 887.0 L1450.0 887.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="1110" y="893.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.00</text>
+<path d="M1120.0 836.5 L1450.0 836.5" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="1110" y="842.5" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.25</text>
+<path d="M1120.0 786.0 L1450.0 786.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="1110" y="792.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.50</text>
+<path d="M1120.0 735.5 L1450.0 735.5" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="1110" y="741.5" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >0.75</text>
+<path d="M1120.0 685.0 L1450.0 685.0" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="1110" y="691.0" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="end" >1.00</text>
+<text x="1120.0" y="918" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >0</text>
+<text x="1230.0" y="918" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >4.2M</text>
+<text x="1450.0" y="918" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="16" fill="#615a50" text-anchor="middle" >12.6M</text>
+<polygon fill="#995b10" opacity=".11" points="1120.00,887.00 1230.00,725.75 1450.00,715.51 1450.00,704.18 1230.00,721.43 1120.00,887.00"/>
+<polyline fill="none" stroke="#995b10" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"  points="1120.00,887.00 1230.00,723.05 1450.00,710.09"/>
+<circle cx="1120.00" cy="887.00" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1230.00" cy="723.05" r="4.3" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1450.00" cy="710.09" r="6" fill="#995b10" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="1527" y="716.08571138" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="19" fill="#995b10" text-anchor="end" >0.876</text>
+<polygon fill="#395867" opacity=".11" points="1120.00,887.00 1230.00,887.00 1450.00,885.10 1450.00,881.81 1230.00,887.00 1120.00,887.00"/>
+<polyline fill="none" stroke="#395867" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 6" points="1120.00,887.00 1230.00,887.00 1450.00,883.78"/>
+<circle cx="1120.00" cy="887.00" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1230.00" cy="887.00" r="4.3" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<circle cx="1450.00" cy="883.78" r="6" fill="#395867" stroke="#f7f3e9" stroke-width="1.6"/>
+<text x="1527" y="889.7793221" font-family="Menlo, 'DejaVu Sans Mono', monospace" font-size="19" fill="#395867" text-anchor="end" >0.016</text>
+<text x="58" y="274" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#24201b" text-anchor="start" font-weight="600">Note F1 by training time in minutes</text>
+<text x="1542" y="274" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="20" fill="#615a50" text-anchor="end" >Each run used one H200. The individual policies resumed at two hours with fresh optimizers.</text>
+<path d="M58 590 L1542 590" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="58" y="641" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="22" fill="#24201b" text-anchor="start" font-weight="600">Note F1 by simulator steps</text>
+<text x="1542" y="641" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="20" fill="#615a50" text-anchor="end" >Each policy starts from scratch. Both methods use the same 50 Hz simulator.</text>
+<path d="M58 960 L1542 960" fill="none" stroke="#d6cdbd" stroke-width="1" />
+<text x="58" y="1005" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="21" fill="#615a50" text-anchor="start" >We average pieces equally within each seed, then average three paired seeds. Shading shows their range.</text>
+<text x="58" y="1044" font-family="'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-size="21" fill="#615a50" text-anchor="start" >A hit requires the right pitch within 50 ms. Exploration standard deviation was 0.05 for the world model and 0.15 for PPO.</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-23 -122 236 72">
+  <defs>
+    <linearGradient id="rules">
+      <stop stop-color="#d5b586" stop-opacity="0"/>
+      <stop offset=".2" stop-color="#d5b586" stop-opacity=".56"/>
+      <stop offset=".45" stop-color="#d5b586" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#d5b586" stop-opacity="0"/>
+    </linearGradient>
+    <ellipse id="head" rx="7.4" ry="4.45" transform="rotate(-27)"/>
+    <linearGradient id="lower" xlink:href="#rules" gradientUnits="userSpaceOnUse" x1="10" x2="213"/>
+  </defs>
+  <path stroke="url(#rules)" fill="none" stroke-width=".68" d="M-23 -80H213 M-23 -88H213 M-23 -96H213 M-23 -104H213"/>
+  <path stroke="url(#lower)" stroke-width=".68" d="M10 -72H213"/>
+  <g fill="#dbb77e">
+    <path d="M10 -64.4H30V-63.6H9z"/>
+    <use xlink:href="#head" x="20" y="-64"/>
+    <use xlink:href="#head" x="50" y="-72"/>
+    <use xlink:href="#head" x="82" y="-84"/>
+    <path fill="none" stroke="#dbb77e" stroke-width="1.08" d="M26.36 -66.4V-97.3M56.36 -74.4V-104.1M88.36 -86.4V-111.3"/>
+    <path d="M25.82 -98.1L88.9 -112.1V-107.9L25.82 -93.9Z"/>
+  </g>
+</svg>
