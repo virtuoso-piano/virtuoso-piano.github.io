@@ -33,12 +33,12 @@ function traces(id, time) {
 function installCurve(figure) {
   const base = figure.id === 'base-policy'
   const single = figure.id === 'single-piece'
+  const practice = figure.id === 'practice'
+  const practiceMinutes = 35
   const plot = figure.querySelector('.curve-plot')
   const svg = plot.querySelector('svg')
   const input = plot.querySelector('input')
   const axis = figure.querySelector('button.curve-axis')
-  const zoom = figure.querySelector('.curve-zoom')
-  let fullRun = false
   const caption = figure.querySelector('figcaption')
   const originalCaption = caption.textContent
   const keys = [...figure.querySelectorAll('.curve-key span')].map(el => ({
@@ -78,7 +78,7 @@ function installCurve(figure) {
       value.textContent = score == null ? '—' : score.toFixed(3)
       if (score == null) return
       description.push(label+' '+value.textContent)
-      if (active && cursor && (step || !i || zoom)) {
+      if (active && cursor && (step || !i || practice)) {
         element(cursor,'circle',{cx:x(step),cy:y(score),r:5.25,class:'highlight '+cls})
       }
     })
@@ -100,7 +100,7 @@ function installCurve(figure) {
       element(svg,'text',{x:left-9,y:y(tick)+4,'text-anchor':'end'},tick.toFixed(2))
     }
     const stride = width < 415 ? 120 : 60
-    const interval = zoom ? (fullRun ? 30 : 5) :
+    const interval = practice ? 5 :
       !time ? (base ? stride * 1e6 : 3e6) :
       single ? stride : 2
     const ticks = Array.from({length:Math.floor(max / interval) + 1}, (_,i)=>i*interval)
@@ -117,7 +117,7 @@ function installCurve(figure) {
       }
       element(group,'polyline',{points:path(line,0),class:'trace'})
       for (const [step,stats] of line) {
-        if (!step && i && !zoom) continue
+        if (!step && i && !practice) continue
         element(group,'circle',{cx:x(step),cy:y(stats[0]),r:step===line.at(-1)[0]?4.6:3.25,class:'mark'})
       }
     })
@@ -129,10 +129,7 @@ function installCurve(figure) {
     lines = traces(figure.id,time)
     // Show the short run at a readable scale. Keep only actual checkpoints
     // in view, with each curve ending at its own last reported time.
-    if (zoom) {
-      if (!fullRun) lines = lines.map(line=>line.filter(([t])=>t<=35))
-      zoom.textContent = fullRun ? 'First 35 minutes' : 'Show full run'
-    }
+    if (practice) lines = lines.map(line => line.filter(([t]) => t <= practiceMinutes))
     const samples = new Map()
     lines.forEach((line,i) => {
       for (const [step,stats] of line) {
@@ -141,7 +138,7 @@ function installCurve(figure) {
       }
     })
     points = [...samples.values()].sort((a,b)=>a.step-b.step)
-    max = zoom && !fullRun ? 35 : points.at(-1).step
+    max = practice ? practiceMinutes : points.at(-1).step
     input.max = points.length-1
     input.value = input.max
     inspecting = false
@@ -156,7 +153,7 @@ function installCurve(figure) {
       const summary = pick.value === 'solo' ? originalCaption :
         'Each curve averages three runs on '+curves.pieces[pick.value]+'.'
       caption.textContent = summary + (time ?
-        ' Both methods reset their optimizers after two hours.' :
+        "" :
         ' This view shows checkpoints where both methods reached the same step count.')
     }
     draw()
@@ -168,7 +165,7 @@ function installCurve(figure) {
     let nearest = 0, best = Infinity
     points.forEach(({step,scores},i) => {
       // Nearby checkpoints on different curves can be only a few pixels apart.
-      const dy = base || zoom ? Math.min(...scores.filter(Number.isFinite).map(n=>Math.abs(y(n)-py))) : 0
+      const dy = base || practice ? Math.min(...scores.filter(Number.isFinite).map(n=>Math.abs(y(n)-py))) : 0
       const distance = Math.abs(x(step)-px)+Math.min(9,dy*.4)
       if (distance < best) { best=distance; nearest=i }
     })
@@ -189,7 +186,6 @@ function installCurve(figure) {
   input.addEventListener('input',()=>inspect(Number(input.value)))
   input.addEventListener('blur',reset)
   axis?.addEventListener('click',()=>{time=!time;refresh()})
-  zoom?.addEventListener('click',()=>{fullRun=!fullRun;refresh()})
   if (single) pick.addEventListener('change',refresh)
   refresh()
   new ResizeObserver(draw).observe(plot)

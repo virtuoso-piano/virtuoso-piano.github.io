@@ -109,8 +109,6 @@ body:has(#sim-player.in-page){overflow:hidden}
 .learning h3{font-size:clamp(31px,2.6vw,45px);line-height:1.12;letter-spacing:-.036em}
 .curve-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 1em}
 .curve-heading h3 i{white-space:nowrap}
-.curve-zoom{color:var(--wm);min-height:34px;font-size:clamp(14px,1vw,16px)}
-.curve-zoom:hover{text-decoration:underline;text-underline-offset:.2em}
 .curve-key{display:flex;align-items:baseline;justify-content:flex-end;gap:1.45em;margin:1.2em 0 .4em;font-size:clamp(14px,1.03vw,17px)}
 .curve-key::before{content:"Note F1";margin-right:auto;color:var(--sub)}
 .curve-key span{display:inline-flex;align-items:baseline;gap:.45em;white-space:nowrap}
@@ -165,8 +163,6 @@ button.curve-axis:is(:hover,:focus-visible){color:var(--wm)}
 }
 #instrument h3{font-size:clamp(32px,2.9vw,50px);margin-bottom:.45em}
 .ablation table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:clamp(15px,1.07vw,18px)}
-.ablation caption{color:var(--sub);text-align:left;padding-bottom:.85em}
-.ablation caption span{float:right}
 .ablation th,.ablation td{font-weight:400;text-align:center;line-height:1.25;padding:.46em 0}
 .ablation th[rowspan]:first-child,.ablation th[scope=row]{text-align:left;width:40%}
 .ablation thead th{vertical-align:bottom;color:var(--sub)}
@@ -191,7 +187,6 @@ button.curve-axis:is(:hover,:focus-visible){color:var(--wm)}
 @media(max-width:540px){
  .ablation table{font-size:14px}
  .ablation tbody th{font-size:16px}
- .ablation caption span{float:none;display:block}
  .plate text{font-size:27px}
  .plate .aside{font-size:20px}
  .plate.machine .aside{font-size:18.7px}
