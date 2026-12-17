@@ -18,15 +18,15 @@ function element(parent, tag, attrs = {}, text = '') {
 
 // Keep the original checkpoint times for each run. There is no interpolated
 // PPO score at the later checkpoints of the longer base-policy runs.
-function traces(id, time) {
+function traces(id) {
   if (id === 'base-policy') {
     const {wm, ppo} = curves.recent
     const ours = [wm[0], ...curves.history]
-    const select = (rows, column) => rows.map(row => [row[time ? 0 : 1],row[column]])
+    const select = (rows, column) => rows.map(row => [row[0],row[column]])
     return [select(ours,2), select(ours,3), select(ppo,2)]
   }
   if (id === 'practice') return [curves.practice, curves.scratchElapsed]
-  const data = curves[time ? 'time' : 'steps'][pick.value]
+  const data = curves.time[pick.value]
   return [1,2].map(i => data.map(row => [row[0],row[i]]))
 }
 
@@ -38,16 +38,14 @@ function installCurve(figure) {
   const plot = figure.querySelector('.curve-plot')
   const svg = plot.querySelector('svg')
   const input = plot.querySelector('input')
-  const axis = figure.querySelector('button.curve-axis')
   const caption = figure.querySelector('figcaption')
   const originalCaption = caption.textContent
   const keys = [...figure.querySelectorAll('.curve-key span')].map(el => ({
     cls:el.className, label:el.firstChild.textContent.trim(), value:el.querySelector('b')
   }))
-  let time = true, lines, points, cursor, x, y, max, inspecting = false
+  let lines, points, cursor, x, y, max, inspecting = false
 
   function position(step) {
-    if (!time) return Number((step / 1e6).toFixed(2)) + 'M steps'
     if (base) return Number(step.toFixed(2)) + ' h'
     if (single) return step + ' min'
     return Number(step.toFixed(2))+' min'
@@ -100,13 +98,10 @@ function installCurve(figure) {
       element(svg,'text',{x:left-9,y:y(tick)+4,'text-anchor':'end'},tick.toFixed(2))
     }
     const stride = width < 415 ? 120 : 60
-    const interval = practice ? 5 :
-      !time ? (base ? stride * 1e6 : 3e6) :
-      single ? stride : 2
+    const interval = practice ? 5 : single ? stride : 2
     const ticks = Array.from({length:Math.floor(max / interval) + 1}, (_,i)=>i*interval)
     for (const tick of ticks) {
-      element(svg,'text',{x:x(tick),y:y(0)+22,'text-anchor':'middle',class:'tick'},
-        time || !tick ? String(tick) : tick/1e6+'M')
+      element(svg,'text',{x:x(tick),y:y(0)+22,'text-anchor':'middle',class:'tick'},String(tick))
     }
     lines.forEach((line,i) => {
       const group = element(svg,'g',{class:keys[i].cls})
@@ -126,7 +121,7 @@ function installCurve(figure) {
   }
 
   function refresh() {
-    lines = traces(figure.id,time)
+    lines = traces(figure.id)
     // Show the short run at a readable scale. Keep only actual checkpoints
     // in view, with each curve ending at its own last reported time.
     if (practice) lines = lines.map(line => line.filter(([t]) => t <= practiceMinutes))
@@ -142,19 +137,9 @@ function installCurve(figure) {
     input.max = points.length-1
     input.value = input.max
     inspecting = false
-    if (axis) {
-      const timeLabel = base ? 'Elapsed time (hours)' : 'Training time (minutes)'
-      const next = time ? 'simulator steps' : timeLabel.toLowerCase()
-      axis.querySelector('span').textContent = time ? timeLabel : 'Simulator steps'
-      axis.title = 'Switch to '+next
-      axis.setAttribute('aria-label',axis.textContent.trim()+'. Switch to '+next)
-    }
     if (single) {
-      const summary = pick.value === 'solo' ? originalCaption :
+      caption.textContent = pick.value === 'solo' ? originalCaption :
         'Each curve averages three runs on '+curves.pieces[pick.value]+'.'
-      caption.textContent = summary + (time ?
-        "" :
-        ' This view shows checkpoints where both methods reached the same step count.')
     }
     draw()
   }
@@ -185,7 +170,6 @@ function installCurve(figure) {
   input.addEventListener('focus',()=>inspect(Number(input.value)))
   input.addEventListener('input',()=>inspect(Number(input.value)))
   input.addEventListener('blur',reset)
-  axis?.addEventListener('click',()=>{time=!time;refresh()})
   if (single) pick.addEventListener('change',refresh)
   refresh()
   new ResizeObserver(draw).observe(plot)

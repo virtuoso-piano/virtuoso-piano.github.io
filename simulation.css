@@ -135,9 +135,7 @@ body:has(#sim-player.in-page){overflow:hidden}
  top:0;height:100%;opacity:0;cursor:crosshair;margin:0;touch-action:pan-y
 }
 .curve-plot:has(input:focus-visible){outline:2px solid var(--wm);outline-offset:4px}
-.curve-axis{display:flex;align-items:center;justify-content:center;gap:.45em;margin:0 auto;min-height:32px;color:var(--sub);font-size:clamp(13px,1vw,16px)}
-.curve-axis svg{width:1.05em;height:1.05em}
-button.curve-axis:is(:hover,:focus-visible){color:var(--wm)}
+.curve-axis{display:flex;align-items:center;justify-content:center;min-height:32px;color:var(--sub);font-size:clamp(13px,1vw,16px)}
 .learning figcaption{margin-top:.85em;color:#514b41;font-size:clamp(15px,1.08vw,18px);line-height:1.48;text-wrap:pretty}
 @container(max-width:570px){
  .curve-key{font-size:13px;gap:1em}

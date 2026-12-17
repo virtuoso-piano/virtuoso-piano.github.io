@@ -10,10 +10,10 @@
 <link rel="icon" href="assets/keys.svg">
 <link rel="stylesheet" href="style.css?v=stageplay2">
 <link rel="stylesheet" href="recordings.css?v=seek2">
-<link rel="stylesheet" href="simulation.css?v=general2">
+<link rel="stylesheet" href="simulation.css?v=time-only">
 <link rel="stylesheet" href="menus.css?v=figures1">
 <script type="module" src="main.js?v=stageplay2"></script>
-<script type="module" src="learning.js?v=six-hours"></script>
+<script type="module" src="learning.js?v=time-only"></script>
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -166,7 +166,7 @@
     <svg aria-hidden="true"></svg>
     <input type="range" min="0" step="1" aria-label="Inspect general policy scores" aria-describedby="base-caption">
    </div>
-   <button class="curve-axis" type="button"><span>Elapsed time (hours)</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 7h15l-4-4M18 13H3l4 4"/></svg></button>
+   <div class="curve-axis">Elapsed time (hours)</div>
    <figcaption id="base-caption">Note F1 during pretraining on 133 pieces. Our method achieves a score of over 0.9 within about two hours, while PPO scores 0.04 at that time. Additionally, after training our general policy averages 0.84 on 15 unseen pieces.</figcaption>
   </figure>
   <figure id="single-piece" class="learning" aria-labelledby="single-title">
@@ -182,7 +182,7 @@
     <svg aria-hidden="true"></svg>
     <input type="range" min="0" step="1" aria-label="Inspect single-piece policy scores from scratch" aria-describedby="single-caption">
    </div>
-   <button class="curve-axis" type="button"><span>Training time (minutes)</span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 7h15l-4-4M18 13H3l4 4"/></svg></button>
+   <div class="curve-axis">Training time (minutes)</div>
    <figcaption id="single-caption">Single-piece training from scratch, averaged over seven pieces and three runs per piece. Ours passes PPO's six-hour score within 30 minutes.</figcaption>
   </figure>
   <figure id="practice" class="learning" aria-labelledby="practice-title">
