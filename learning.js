@@ -1,4 +1,4 @@
-import curves from './learning-data.js?v=six-hours'
+import curves from './learning-data.js?v=ppo-8h'
 import {installMenu} from './menus.js?v=3'
 
 const pick = document.querySelector('#curve-piece')
