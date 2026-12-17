@@ -224,7 +224,7 @@
    <div>
    <h3 id="deploy-title">Deployment</h3>
    <p>We calibrate the piano by pressing keys around the keyboard to find where it sits relative to the robot. We then roll out the policy in simulation and play the resulting trajectory back on the hardware.</p>
-   <p>The Tianji arms run at 500 Hz with a PD and feedforward controller. We smooth the policy's 50 Hz arm targets with a cubic B-spline, and the feedforward term adds the torque each joint needs to accelerate the arm and overcome friction, using inertia and friction values fitted on the real arm. Together these reduce palm tracking error from 5.8 mm with the arm's built-in PD control to under 1 mm. The Sharpa hands follow their finger targets in position mode at 100 Hz.</p>
+   <p>The Tianji arms run at 500 Hz with a PD and feedforward controller. We smooth the policy's 50 Hz arm targets with a cubic B-spline, and the feedforward term adds the torque each joint needs to accelerate the arm and overcome friction, using inertia and friction values fitted on the real arm. Together these reduce palm tracking error from 5.8 mm with the arm's built-in PD control to under 1 mm. We command the Sharpa hands with their finger targets in position mode at 100 Hz.</p>
    <p class="footnote">The piano records every key press as MIDI, which lets us score each real performance and replay the audio.</p>
    </div>
    <svg class="plate machine" viewBox="0 0 560 266" role="img" aria-label="Tianji arms track joint positions and velocities with PD control and feedforward torque at 500 Hz. Sharpa hands follow position targets at 100 Hz.">
