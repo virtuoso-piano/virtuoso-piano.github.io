@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/keys.svg">
 <link rel="stylesheet" href="style.css?v=stageplay2">
 <link rel="stylesheet" href="recordings.css?v=seek2">
-<link rel="stylesheet" href="simulation.css?v=time-only">
+<link rel="stylesheet" href="simulation.css?v=bibtex">
 <link rel="stylesheet" href="menus.css?v=figures1">
 <script type="module" src="main.js?v=stageplay2"></script>
 <script type="module" src="learning.js?v=time-only"></script>
@@ -32,6 +32,7 @@
  <div class="wrap hero">
  <div class="intro">
  <h1 class="logotype" aria-label="Virtuoso"><i>V<span class="musical-i">i</span>rtuoso</i></h1>
+ <p class="subtitle">Sim-to-Real Piano Playing by Practicing in a Differentiable World Model</p>
  <div class="byline">
   <ul class="authors" aria-label="Authors">
    <li><a href="https://adamrashid96.github.io/" target="_blank" rel="noopener noreferrer" aria-label="Adam Rashid, MIT">Adam Rashid<sup aria-hidden="true">1</sup></a></li>
@@ -138,20 +139,18 @@
  <div class="method-column">
  <div class="method-copy">
   <h2 id="method-title">Method</h2>
-  <p>We pretrain a general policy on 133 piano pieces in simulation.<sup><a href="#piano-sources" role="doc-noteref" aria-label="Footnote 1, piano and data sources">1</a></sup> We also train a <em>world model</em><sup><a href="#model-source" role="doc-noteref" aria-label="Footnote 2, SuperMimic">2</a></sup> to predict how the robot’s hands move and how the keys respond.</p>
-  <p>Every 20 ms, the policy combines the current joint and key positions with about a second of upcoming notes to set targets for the wrists, fingers and sustain pedal.</p>
-  <p>The policy practices inside the model. Gradients flow back through the predicted movements, so a late note can teach the policy to move a finger earlier.</p>
-  <p>Across those pieces, ours learned faster than PPO.</p>
-  <aside class="method-notes" aria-label="Method references">
-   <div id="piano-sources" role="doc-footnote" tabindex="-1">
-    <sup>1</sup>
-    <span>We used the <a href="https://arxiv.org/abs/1904.10237" title="Statistical Learning and Estimation of Piano Fingering">Piano Fingering Dataset</a> (Nakamura et al., 2020) and adapted the piano from <a href="https://proceedings.mlr.press/v229/zakka23a.html" title="RoboPianist, Zakka et al., 2023">RoboPianist</a>. For dynamics tests, we aligned note velocities from <a href="https://zenodo.org/records/7182820" title="ATEPP v1.1, Zhang et al., 2022">ATEPP</a> to selected scores.</span>
-   </div>
-   <div id="model-source" role="doc-footnote" tabindex="-1">
-    <sup>2</sup>
-    <span>Our training method builds on <a href="https://arxiv.org/abs/2610.28480">SuperMimic</a> (Liao et al., 2026).</span>
-   </div>
-  </aside>
+  <p>We pre-train a general policy for piano playing using 133 pieces from the dataset collected by Nakamura et al. [<a class="cite" href="#ref-nakamura">1</a>].</p>
+  <h3 id="objective-title">Objective</h3>
+  <p>Our policy <math><msub><mi>π</mi><mi>θ</mi></msub></math> is trained to maximize the sum of discounted rewards estimated during an imagined rollout in a <em>world model</em> and a reward-to-go estimate from a trained critic, through direct backpropagation [<a class="cite" href="#ref-liao">2</a>].</p>
+  <p class="objective"><math display="block" aria-label="J theta equals the sum over t from 0 to H minus 1 of gamma to the t times r t, plus gamma to the H times V phi of s H"><msub><mi>J</mi><mi>θ</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>H</mi><mo>−</mo><mn>1</mn></mrow></munderover><msup><mi>γ</mi><mi>t</mi></msup><msub><mi>r</mi><mi>t</mi></msub><mo>+</mo><msup><mi>γ</mi><mi>H</mi></msup><msub><mi>V</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><msub><mi>s</mi><mi>H</mi></msub><mo stretchy="false">)</mo></math></p>
+  <p>The critic <math><msub><mi>V</mi><mi>ϕ</mi></msub></math> is fit to the TD(λ) returns <math><msub><mi>G</mi><mi>t</mi></msub></math> of the same rollout with a Huber loss <math><mi>ℓ</mi></math>.</p>
+  <p class="objective"><math display="block" aria-label="J phi equals the sum over t from 0 to H minus 1 of the Huber loss of V phi of s t minus G t"><msub><mi>J</mi><mi>ϕ</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>t</mi><mo>=</mo><mn>0</mn></mrow><mrow><mi>H</mi><mo>−</mo><mn>1</mn></mrow></munderover><mi>ℓ</mi><mo stretchy="false">(</mo><msub><mi>V</mi><mi>ϕ</mi></msub><mo stretchy="false">(</mo><msub><mi>s</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>−</mo><msub><mi>G</mi><mi>t</mi></msub><mo stretchy="false">)</mo></math></p>
+  <p>The world model <math><msub><mi>f</mi><mi>ω</mi></msub></math> is trained using a replay buffer of rollouts from the policy using the RoboPianist [<a class="cite" href="#ref-zakka">3</a>] environment in MJWarp [<a class="cite" href="#ref-mjwarp">4</a>]. Starting from a logged state, the world model is rolled out for <math><mi>K</mi></math> steps to predict states autoregressively, <math><msub><mover accent="true"><mi>s</mi><mo>^</mo></mover><mi>k</mi></msub><mo>=</mo><msub><mi>f</mi><mi>ω</mi></msub><mo stretchy="false">(</mo><msub><mover accent="true"><mi>s</mi><mo>^</mo></mover><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo separator="true">,</mo><msub><mi>a</mi><mrow><mi>k</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo></math> with <math><msub><mover accent="true"><mi>s</mi><mo>^</mo></mover><mn>0</mn></msub><mo>=</mo><msub><mi>s</mi><mn>0</mn></msub></math>, using an open-loop action sequence from the replay buffer. It minimizes a weighted squared error of these predictions, summed over the parts <math><mi>i</mi></math> of the state.</p>
+  <p class="objective"><math display="block" aria-label="J omega equals the sum over k from 1 to K and over parts i of w i times the squared norm of s hat k i minus s k i, divided by sigma i"><msub><mi>J</mi><mi>ω</mi></msub><mo>=</mo><munderover><mo>∑</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover><munder><mo>∑</mo><mi>i</mi></munder><msub><mi>w</mi><mi>i</mi></msub><msup><mrow><mo>‖</mo><mfrac><mrow><msubsup><mover accent="true"><mi>s</mi><mo>^</mo></mover><mi>k</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msubsup><mo>−</mo><msubsup><mi>s</mi><mi>k</mi><mrow><mo stretchy="false">(</mo><mi>i</mi><mo stretchy="false">)</mo></mrow></msubsup></mrow><msub><mi>σ</mi><mi>i</mi></msub></mfrac><mo>‖</mo></mrow><mn>2</mn></msup></math></p>
+  <p>Across the 133 pieces, this learned faster than PPO trained with the same reward.</p>
+  <h3 id="model-title">Model</h3>
+  <p>The policy <math><msub><mi>π</mi><mi>θ</mi></msub></math> and critic <math><msub><mi>V</mi><mi>ϕ</mi></msub></math> are MLPs that input the robot’s joint positions and velocities, its fingertip positions, the keys’ positions and speeds, the previous action and the notes due over the next second. The policy outputs targets for the 44 finger joints and wrist displacement. The sustain pedal follows the score.</p>
+  <p>We split the world model <math><msub><mi>f</mi><mi>ω</mi></msub></math> into two components: a robot network that predicts how the arms, fingers and fingertips move, and a key network that predicts how each key moves from the fingertips nearest to it. Both are MLPs, shared across all keys.</p>
  </div>
  </div>
  <div class="learning-figures">
@@ -201,7 +200,8 @@
    <figcaption id="practice-caption">On 15 unseen pieces, fine-tuning the general policy raises mean F1 from 0.69 to 0.94 in only three minutes. Training from scratch reaches 0.84 after 34 minutes.</figcaption>
   </figure>
  </div>
- <section id="instrument" aria-label="From the score to the piano">
+</section>
+<section id="instrument" class="wrap" aria-label="From the score to the piano">
   <section class="ablation" id="ablation" aria-labelledby="ablation-title">
    <div>
     <h3 id="ablation-title">Comparisons</h3>
@@ -219,6 +219,69 @@
      <tr><th scope="row">MLP + Transformer</th><td>0.932</td><td><strong>0.899</strong></td><td><strong>0.802</strong></td></tr>
     </tbody>
    </table>
+  </section>
+  <section class="hyperparameters" aria-labelledby="hyperparameters-title">
+   <h3 id="hyperparameters-title">Hyperparameters</h3>
+   <div class="hyper-grid">
+    <div>
+   <table class="reward-terms">
+    <caption>Training and networks</caption>
+    <thead>
+     <tr><th scope="col">Hyperparameter</th><th scope="col">Value</th></tr>
+    </thead>
+    <tbody>
+     <tr><th scope="row">Imagination horizon <math><mi>H</mi></math> (steps)</th><td>32</td></tr>
+     <tr><th scope="row">World-model rollout <math><mi>K</mi></math> (steps)</th><td>10</td></tr>
+     <tr><th scope="row">Discount <math><mi>γ</mi></math></th><td>0.98</td></tr>
+     <tr><th scope="row">TD(λ) mixing <math><mi>λ</mi></math></th><td>0.95</td></tr>
+     <tr><th scope="row">Control rate (Hz)</th><td>50</td></tr>
+     <tr><th scope="row">Parallel simulated worlds</th><td>2,048</td></tr>
+     <tr><th scope="row">Replay buffer (steps per world)</th><td>1,000</td></tr>
+     <tr><th scope="row">Maximum episode length (s)</th><td>10</td></tr>
+     <tr><th scope="row">Score lookahead, keys / fingertips (s)</th><td>0.96 / 0.32</td></tr>
+     <tr><th scope="row">Action smoothing (moving average)</th><td>0.5</td></tr>
+     <tr><th scope="row">Exploration noise, fingers / palms</th><td>0.05 / 0.01</td></tr>
+     <tr><th scope="row">Policy parameters (M)</th><td>6.4</td></tr>
+     <tr><th scope="row">Critic parameters (M)</th><td>2.5</td></tr>
+     <tr><th scope="row">World-model parameters, robot / key network (M)</th><td>9.7 / 0.14</td></tr>
+     <tr><th scope="row">Policy batch (imagined rollouts)</th><td>2,048</td></tr>
+     <tr><th scope="row">World-model batch (windows)</th><td>1,536</td></tr>
+     <tr><th scope="row">World-model updates per iteration</th><td>4</td></tr>
+     <tr><th scope="row">World-model warm-up (iterations)</th><td>240</td></tr>
+    </tbody>
+   </table>
+    </div>
+    <div>
+   <table class="reward-terms reward-eq">
+    <caption>Reward terms<span class="caption-note"><math><msub><mi>p</mi><mi>j</mi></msub></math> = key <math><mi>j</mi></math>’s depression (0–1)<br><math><msub><mi>v</mi><mi>j</mi></msub></math> = downward speed of key <math><mi>j</mi></math><br><math><msub><mi>x</mi><mi>f</mi></msub></math> = position of fingertip <math><mi>f</mi></math><br><math><msubsup><mi>x</mi><mi>f</mi><mo>∗</mo></msubsup></math> = press point of the key assigned to fingertip <math><mi>f</mi></math><br><math><mi mathvariant="normal">Δ</mi><mi>a</mi></math> = change in action</span></caption>
+    <thead>
+     <tr><th scope="col">Penalty</th><th scope="col">Cost per step</th><th scope="col">Weight</th></tr>
+    </thead>
+    <tbody>
+     <tr><th scope="row">Missed key</th><td><math><munder><mo>∑</mo><mtext>due keys</mtext></munder><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mo>+</mo><mn>2</mn><mspace width="0.17em"/><mi>max</mi><mo stretchy="false">(</mo><mn>1.03</mn><mo>−</mo><msub><mi>p</mi><mi>j</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></math></td><td>−1</td></tr>
+     <tr><th scope="row">Wrong key</th><td><math><munder><mo>∑</mo><mtext>other keys</mtext></munder><msup><msub><mi>p</mi><mi>j</mi></msub><mn>2</mn></msup><mo>+</mo><mn>0.5</mn><mspace width="0.17em"/><mi>max</mi><mo stretchy="false">(</mo><msub><mi>p</mi><mi>j</mi></msub><mo>−</mo><mn>0.3</mn><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></math></td><td>−1</td></tr>
+     <tr><th scope="row">Key bounce</th><td><math><munder><mo>∑</mo><mtext>keys held down</mtext></munder><mi>max</mi><mo stretchy="false">(</mo><mo form="prefix" lspace="0" rspace="0">−</mo><msub><mi>v</mi><mi>j</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></math></td><td>−0.5</td></tr>
+     <tr><th scope="row">Restrike</th><td><math><munder><mo>∑</mo><mtext>keys lifted mid-note</mtext></munder><mi>max</mi><mo stretchy="false">(</mo><msub><mi>v</mi><mi>j</mi></msub><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></math></td><td>−1</td></tr>
+     <tr><th scope="row">Fingertip tracking</th><td><math><munder><mo>∑</mo><mtext>fingertips</mtext></munder><msub><mtext>Huber</mtext><mtext>1 cm</mtext></msub><mo stretchy="false">(</mo><mo stretchy="false">‖</mo><msub><mi>x</mi><mi>f</mi></msub><mo>−</mo><msubsup><mi>x</mi><mi>f</mi><mo>∗</mo></msubsup><mo stretchy="false">‖</mo><mo stretchy="false">)</mo></math></td><td>−0.2</td></tr>
+     <tr><th scope="row">Action rate</th><td><math><msup><mrow><mo stretchy="false">‖</mo><mrow><mi mathvariant="normal">Δ</mi><mi>a</mi></mrow><mo stretchy="false">‖</mo></mrow><mn>2</mn></msup></math></td><td>−0.05</td></tr>
+     <tr><th scope="row">Action jitter</th><td><math><msub><mtext>Huber</mtext><mn>0.02</mn></msub><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">Δ</mi><mi>a</mi></mrow><mo stretchy="false">)</mo></math></td><td>−0.3</td></tr>
+    </tbody>
+   </table>
+   <table class="reward-terms">
+    <caption>World-model loss</caption>
+    <thead>
+     <tr><th scope="col">Component</th><th scope="col">Scale (<math><msub><mi>σ</mi><mi>i</mi></msub></math>)</th><th scope="col">Weight (<math><msub><mi>w</mi><mi>i</mi></msub></math>)</th></tr>
+    </thead>
+    <tbody>
+     <tr><th scope="row">Key depression</th><td>25% of travel</td><td>4</td></tr>
+     <tr><th scope="row">Fingertip positions</th><td>3 mm</td><td>2</td></tr>
+     <tr><th scope="row">Joint positions</th><td>0.02 rad</td><td>1</td></tr>
+     <tr><th scope="row">Key speeds</th><td>3 rad/s</td><td>0.5</td></tr>
+     <tr><th scope="row">Joint velocities</th><td>2 rad/s</td><td>0.25</td></tr>
+    </tbody>
+   </table>
+    </div>
+   </div>
   </section>
   <section class="station-plate" aria-labelledby="deploy-title">
    <div>
@@ -245,7 +308,6 @@
     </g>
    </svg>
   </section>
- </section>
 </section>
 </div>
 <section id="play" class="wrap" aria-labelledby="play-heading">
@@ -333,6 +395,24 @@
    <span id="strike" class="mono" aria-hidden="true"></span>
   </div>
  </div>
+</section>
+<section id="references" class="wrap" aria-labelledby="references-title">
+ <h2 id="references-title">References</h2>
+ <ol class="references">
+  <li id="ref-nakamura" tabindex="-1">Eita Nakamura, Yasuyuki Saito, and Kazuyoshi Yoshii. <a href="https://arxiv.org/abs/1904.10237">Statistical learning and estimation of piano fingering</a>. <i>Information Sciences</i>, 517:68–85, 2020.</li>
+  <li id="ref-liao" tabindex="-1">Qiayuan Liao, Yiyang Shao, Junfeng Long, Kevin Zakka, Roberto Horowitz, Pieter Abbeel, and Koushil Sreenath. <a href="https://arxiv.org/abs/2610.28480">SuperMimic: Scaling humanoid whole-body control with one differentiable world model</a>. arXiv:2610.28480, 2026.</li>
+  <li id="ref-zakka" tabindex="-1">Kevin Zakka, Philipp Wu, Laura Smith, et al. <a href="https://proceedings.mlr.press/v229/zakka23a.html">RoboPianist: Dexterous piano playing with deep reinforcement learning</a>. In <i>Conference on Robot Learning (CoRL)</i>, 2023.</li>
+  <li id="ref-mjwarp" tabindex="-1">Google DeepMind and NVIDIA. <a href="https://github.com/google-deepmind/mujoco_warp">MuJoCo Warp</a>. Open-source software, 2025.</li>
+ </ol>
+</section>
+<section id="bibtex" class="wrap" aria-labelledby="bibtex-title">
+ <h2 id="bibtex-title">BibTeX</h2>
+ <pre class="bibtex"><code>@misc{virtuoso2026,
+  title={Virtuoso: Sim-to-Real Piano Playing by Practicing in a Differentiable World Model},
+  author={Adam Rashid and Sarthak Kamat and Angjoo Kanazawa and Phillip Isola},
+  url={https://virtuoso-piano.github.io},
+  year={2026}
+}</code></pre>
 </section>
 </main>
 <footer class="wrap">

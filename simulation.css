@@ -78,26 +78,32 @@ body:has(#sim-player.in-page){overflow:hidden}
  .study-controls{gap:1px}
 }
 
+#method,#instrument{--wm:#975912;--ppo:#3d5660;--rule:#cfc4b2}
 #method{
- --wm:#975912;--ppo:#3d5660;--rule:#cfc4b2;
  display:grid;grid-template-columns:39% 54%;justify-content:space-between;
  border-top:1px solid var(--line);padding-block:clamp(40px,5vw,85px) clamp(32px,3.8vw,68px)
 }
 #method h2{font-size:clamp(43px,4.4vw,76px);letter-spacing:-.048em;margin-bottom:.48em}
 #method i{font-weight:400}
-#method p{margin:0;line-height:1.55;text-wrap:pretty;color:#443f38}
-#method p+p{margin-top:.86em}
+#method p,#instrument p{margin:0;line-height:1.55;text-wrap:pretty;color:#443f38}
+#method p+p,#instrument p+p{margin-top:.86em}
 .method-copy{font-size:clamp(16px,1.19vw,20px)}
 .method-copy em{font-style:normal;color:#1b1915;font-weight:600}
 .method-copy sup{color:var(--wm);font:400 .74em/0 var(--serif);vertical-align:super}
 .method-copy sup a{padding:.24em .16em}
-.method-notes{margin-top:1.5em;color:var(--sub);font-size:clamp(13px,.94vw,16px);line-height:1.5}
-.method-notes::before{content:"";display:block;width:3.5em;border-top:1px solid var(--line);margin-bottom:.9em}
-.method-notes>div{display:grid;grid-template-columns:1.2em 1fr;align-items:baseline;scroll-margin-block:25vh}
-.method-notes>div+div{margin-top:.48em}
-.method-notes sup{font-size:.95em}
-.method-notes a{color:var(--wm);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
-.method-copy a:hover,.method-notes>div:target{color:#1b1915}
+.method-copy h3{font-size:clamp(22px,1.75vw,30px);line-height:1.15;letter-spacing:-.025em;margin:1.45em 0 .45em}
+@font-face{font-family:"Latin Modern Math";src:url(assets/fonts/latinmodern-math.woff2) format("woff2");font-display:swap}
+#method p.objective{margin:.7em 0;text-align:center;color:#1b1915}
+.objective math{font-family:"Latin Modern Math",math;font-size:1.15em}
+.method-copy p>math{font-family:"Latin Modern Math",math;font-size:1.08em}
+.reward-terms{width:100%;margin-top:.8em;border-collapse:collapse;font-size:.9em;line-height:1.35}
+.reward-terms th,.reward-terms td{font-weight:400;text-align:left;padding:.42em 0}
+.reward-terms thead th{color:var(--sub)}
+.reward-terms tbody tr{border-top:1px solid var(--rule)}
+.reward-terms tbody th{color:#443f38}
+.reward-terms tr>:last-child{text-align:right;white-space:nowrap;padding-left:1em}
+.reward-terms td{font-family:var(--mono);letter-spacing:-.045em}
+.method-copy a:hover{color:#1b1915}
 .method-column,.learning-figures{min-width:0}
 @media(min-width:941px){
  .method-copy{position:sticky;top:min(3rem,100dvh - var(--copy-height,0px) - 2rem)}
@@ -136,7 +142,7 @@ body:has(#sim-player.in-page){overflow:hidden}
 }
 .curve-plot:has(input:focus-visible){outline:2px solid var(--wm);outline-offset:4px}
 .curve-axis{display:flex;align-items:center;justify-content:center;min-height:32px;color:var(--sub);font-size:clamp(13px,1vw,16px)}
-.learning figcaption{margin-top:.85em;color:#514b41;font-size:clamp(15px,1.08vw,18px);line-height:1.48;text-wrap:pretty}
+.learning figcaption{margin-top:.85em;color:#443f38;font-size:clamp(16px,1.19vw,20px);line-height:1.55;text-wrap:pretty}
 @container(max-width:570px){
  .curve-key{font-size:13px;gap:1em}
  .curve-key span{gap:.32em}
@@ -194,3 +200,35 @@ body:has(#sim-player.in-page){overflow:hidden}
  #method{display:block}
  .learning-figures{margin-top:clamp(36px,6vw,54px)}
 }
+
+.method-copy a.cite{color:var(--wm);text-decoration:none}
+.method-copy a.cite:hover{text-decoration:underline;text-underline-offset:.18em}
+#references{color:var(--paper);border-top:1px solid var(--line);padding-block:clamp(36px,4vw,68px)}
+#references h2{font-size:clamp(32px,2.9vw,50px);letter-spacing:-.036em;margin-bottom:.7em}
+.references{margin:0;padding:0;list-style:none;counter-reset:ref;max-width:60rem;color:var(--sub);font-size:clamp(14px,1vw,17px);line-height:1.5}
+.references li{position:relative;padding-left:2.4em;counter-increment:ref;scroll-margin-block:25vh}
+.references li+li{margin-top:.55em}
+.references a{color:var(--gold);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.18em}
+.references li:target{color:var(--paper)}
+.references li::before{content:"[" counter(ref) "]";position:absolute;left:0;font-family:var(--mono);font-size:.9em;color:var(--sub)}
+.reward-terms td:not(:last-child){font-family:inherit;letter-spacing:0;color:#443f38}
+#method .reward-terms+p{margin-top:1em}
+.reward-terms th>math{font-family:"Latin Modern Math",math}
+.reward-terms.hyper td{font-family:inherit;letter-spacing:0;color:#443f38}
+.reward-terms caption{caption-side:top;text-align:left;font:400 1.12em/1.3 var(--serif);color:#1b1915;padding-bottom:.35em}
+.reward-terms+.reward-terms{margin-top:1.8em}
+#instrument>.hyperparameters{display:block;font-size:clamp(16px,1.19vw,20px)}
+.hyperparameters h3{font-size:clamp(32px,2.9vw,50px);letter-spacing:-.036em;margin-bottom:.6em}
+.hyper-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,5vw,90px);align-items:start}
+.hyper-grid .reward-terms:first-child{margin-top:0}
+@media(max-width:940px){.hyper-grid{grid-template-columns:minmax(0,1fr)}.hyper-grid>div+div{margin-top:1.8em}}
+.reward-terms td>math,.table-note math{font-family:"Latin Modern Math",math;font-size:1.05em}
+.reward-eq td:nth-child(2){white-space:nowrap}
+.table-note{margin:.9em 0 0;color:var(--sub);font-size:.85em;line-height:1.5}
+.table-note+.reward-terms{margin-top:1.8em}
+.reward-terms caption .caption-note{display:block;margin-top:.35em;font:400 .76em/1.5 var(--sans);color:var(--sub)}
+.reward-terms caption .caption-note math{font-family:"Latin Modern Math",math;font-size:1.05em}
+.intro .subtitle{margin:0 0 clamp(10px,1vw,18px);max-width:24em;color:#efe9de;font:400 clamp(20px,1.9vw,32px)/1.2 var(--serif);letter-spacing:-.02em;text-wrap:balance}
+#bibtex{color:var(--paper);border-top:1px solid var(--line);padding-block:clamp(36px,4vw,68px)}
+#bibtex h2{font-size:clamp(32px,2.9vw,50px);letter-spacing:-.036em;margin-bottom:.7em}
+.bibtex{margin:0;max-width:60rem;overflow-x:auto;padding:1.1em 1.3em;border:1px solid var(--line);color:var(--sub);font:400 clamp(13px,.95vw,16px)/1.6 var(--mono);white-space:pre}
